@@ -1,0 +1,121 @@
+from pathlib import Path
+import json
+
+verses = [
+"天上现出大异象来：有一个妇人身披日头，脚踏月亮，头戴十二星的冠冕。",
+"她怀了孕，在生产的艰难中疼痛呼叫。",
+"天上又现出异象来：有一条大红龙，七头十角；七头上戴着七个冠冕。",
+"它的尾巴拖拉着天上星辰的三分之一，摔在地上。龙就站在那将要生产的妇人面前，等她生产之后，要吞吃她的孩子。",
+"妇人生了一个男孩子，是将来要用铁杖辖管（“辖管”原文作“牧”）万国的；她的孩子被提到　神宝座那里去了。",
+"妇人就逃到旷野，在那里有　神给她预备的地方，使她被养活一千二百六十天。",
+"在天上就有了争战。米迦勒同他的使者与龙争战，龙也同它的使者去争战，",
+"并没有得胜，天上再没有它们的地方。",
+"大龙就是那古蛇，名叫魔鬼，又叫撒但，是迷惑普天下的。它被摔在地上，它的使者也一同被摔下去。",
+"我听见在天上有大声音说：“我　神的救恩、能力、国度，并他基督的权柄，现在都来到了！因为那在我们　神面前昼夜控告我们弟兄的，已经被摔下去了。",
+"弟兄胜过它，是因羔羊的血和自己所见证的道。他们虽至于死，也不爱惜性命。",
+"所以，诸天和住在其中的，你们都快乐吧！只是地与海有祸了！因为魔鬼知道自己的时候不多，就气忿忿地下到你们那里去了。”",
+"龙见自己被摔在地上，就逼迫那生男孩子的妇人。",
+"于是有大鹰的两个翅膀赐给妇人，叫她能飞到旷野，到自己的地方，躲避那蛇；她在那里被养活一载二载半载。",
+"蛇就在妇人身后，从口中吐出水来，像河一样，要将妇人冲去。",
+"地却帮助妇人，开口吞了从龙口吐出来的水（原文作“河”）。",
+"龙向妇人发怒，去与她其余的儿女争战，这儿女就是那守　神诫命、为耶稣作见证的。",
+"那时龙就站在海边的沙上。"
+]
+data = json.dumps(verses, ensure_ascii=False)
+html_doc = r'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>启示录：经文守护者 · 第12章</title>
+<style>
+:root{--gold:#f4d28b;--cream:#fff0cf;--muted:#b8c0d0;--red:#ff6477;--blue:#82d8ef;--green:#8ce0b0}
+*{box-sizing:border-box}body{margin:0;background:#070d1b;color:#f8f1e5;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#55402a55,transparent 55%),radial-gradient(ellipse at 90% 90%,#4b182c33,transparent 40%)}
+main{max-width:1120px;margin:auto;padding:22px 16px 36px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(25px,4vw,39px);margin:0;color:var(--gold);letter-spacing:.04em;text-shadow:0 2px 20px #e7b35a44}
+.subtitle{color:#c5bda9;margin:4px 0}.seal{border:1px solid #9e7d4c;border-radius:99px;color:var(--gold);padding:6px 12px;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:16px;margin-top:19px}
+.panel{background:linear-gradient(145deg,#171d2d,#101827);border:1px solid #594b39;border-radius:18px;overflow:hidden;box-shadow:0 18px 55px #0007}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#493c30}
+.stat{background:#171d2d;padding:10px 14px}.stat small{display:block;color:#b9b3a6;font-size:12px}.stat strong{font-size:21px;color:#fff0cf;font-variant-numeric:tabular-nums}
+#scene{height:470px;position:relative;overflow:hidden;background:linear-gradient(180deg,#141d32 0%,#17223a 52%,#251b29 100%);isolation:isolate}
+#scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#f3cb7750,transparent 30%),linear-gradient(transparent 70%,#090e1b);z-index:-1}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#ffe6ad 1px,transparent 1.5px),radial-gradient(#b6dfff 1px,transparent 1.5px);background-size:83px 71px,127px 113px;background-position:12px 5px,45px 35px;opacity:.5;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.9;filter:brightness(1.5)}}
+#chapterBanner{position:absolute;top:13px;left:50%;transform:translateX(-50%);color:#f6d99c;font:13px Georgia,serif;letter-spacing:.12em;white-space:nowrap;text-shadow:0 2px 10px #000}
+#dragon{position:absolute;right:4%;top:58px;font-size:clamp(58px,9vw,95px);filter:drop-shadow(0 0 17px #e34b5577);opacity:.78;transform:scaleX(-1);transition:transform .25s,filter .25s}
+#dragon.hit{transform:scaleX(-1) translateX(-12px) rotate(-8deg);filter:drop-shadow(0 0 28px #ff526b)}
+#dragon.boss{animation:bossPulse 1.4s infinite alternate}
+@keyframes bossPulse{to{filter:drop-shadow(0 0 28px #ff3f59);transform:scaleX(-1) scale(1.1)}}
+#bossbar{position:absolute;top:23px;right:18px;width:150px;display:none;text-align:right;font-size:11px;color:#ffd2d2}
+#bossbar .track{height:6px;border-radius:8px;background:#49212b;margin-top:4px;overflow:hidden}#bossfill{height:100%;width:100%;background:linear-gradient(90deg,#ff9a65,#ff3e5e);transition:width .25s}
+#light{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#f8d78b24,transparent 68%);pointer-events:none}
+#scroll{position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:min(88%,700px);padding:13px 17px 14px;background:linear-gradient(135deg,#f8e7bf,#d6b77f);color:#352719;border:2px solid #ffe9b8;border-radius:10px;box-shadow:0 8px 30px #0008,0 0 20px #f4cf8144;text-align:center;font-family:"Noto Serif SC",serif;font-size:16px;line-height:1.8;z-index:2;transition:box-shadow .2s}
+#scroll:before,#scroll:after{content:"";position:absolute;left:-5px;right:-5px;height:8px;border-radius:9px;background:#9b7545;border:1px solid #f3d8a1}#scroll:before{top:-4px}#scroll:after{bottom:-4px}
+#scroll .ref{font:12px system-ui;color:#79582e;display:block;margin-bottom:5px;letter-spacing:.08em}
+#scroll.good{box-shadow:0 0 38px #8ce0b0;opacity:0;transition:opacity .2s}
+#ground{position:absolute;bottom:27px;left:0;right:0;border-top:1px dashed #ff879377}
+#toast{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:26px;font-weight:800;color:#ffe2a1;text-shadow:0 3px 15px #000;opacity:0;pointer-events:none;z-index:3}
+#toast.show{animation:toast .8s ease-out}@keyframes toast{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-15px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+#overlay{position:absolute;inset:0;background:#080e1bdc;backdrop-filter:blur(5px);z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#overlay.hide{display:none}.intro{max-width:480px}.intro h2{font: bold 28px Georgia,"Noto Serif SC",serif;color:var(--gold);margin:0 0 9px}.intro p{color:#c5c9d1;margin:0 0 18px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;background:linear-gradient(135deg,#ffe4a5,#d4a95f);color:#2b1d0d}
+button.alt{background:#2a3850;color:#f5ead4;border:1px solid #59657a}button:hover{filter:brightness(1.1)}button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;gap:9px;flex-wrap:wrap;padding:14px;background:#141c2b}
+input,select{background:#0b1423;border:1px solid #62513c;color:#f7eddb;border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4d28b22}
+#answer{flex:1;min-width:190px;font-size:16px}.message{min-height:34px;padding:0 16px 10px;color:var(--green);font-size:13px}.message.bad{color:#ff9ba8}
+.side{padding:18px}.side h3{margin:0 0 10px;color:var(--gold);font-family:Georgia,serif}.side label{display:block;font-size:13px;color:#d3c7b3;margin:13px 0 6px}.side p,.side li{font-size:13px;color:#b9c1ce}
+.side ul{padding-left:19px}.mission{background:#202b3e;border:1px solid #4b4c4b;border-radius:12px;padding:12px;margin:12px 0}.mission b{color:#f5d89b}.mini{font-size:12px;color:#b9c1ce}
+#chapterProgress{display:flex;gap:4px;margin:10px 0 15px;flex-wrap:wrap}.pip{width:13px;height:7px;border-radius:4px;background:#354157}.pip.done{background:#eac67d;box-shadow:0 0 7px #eac67d66}.pip.now{background:#8bd9ef}
+#streak{color:#ffcf80;font-weight:700}
+@media(max-width:780px){.layout{grid-template-columns:1fr}#scene{height:430px}.stat{padding:8px}.stat strong{font-size:18px}#dragon{top:66px}}
+</style></head><body><main>
+<header><div><h1>启示录：经文守护者</h1><p class="subtitle">第十二章 · 在试炼中记住每一句话</p></div><span class="seal">和合本 · 18 节挑战</span></header>
+<div class="layout"><section class="panel">
+<div class="hud"><div class="stat"><small>荣耀积分</small><strong id="score">0</strong></div><div class="stat"><small>守护之心</small><strong id="lives">♥ ♥ ♥</strong></div><div class="stat"><small>背诵进度</small><strong id="progress">0 / 18</strong></div><div class="stat"><small>连胜</small><strong id="combo">×0</strong></div></div>
+<div id="scene"><div class="stars"></div><div id="chapterBanner">THE REVELATION · CHAPTER XII</div><div id="light"></div><div id="dragon">🐉</div><div id="bossbar">巨龙之怒<div class="track"><div id="bossfill"></div></div></div><div id="scroll"><span class="ref">启示录 12:1</span>经文将出现在这里</div><div id="ground"></div><div id="toast"></div>
+<div id="overlay"><div class="intro"><h2 id="otitle">守护经文，迎接挑战</h2><p id="odesc">巨龙正在逼近。准确背诵每一节经文，点亮章节印记，积累连胜，最终完成整章挑战。</p><button id="start">开始旅程</button></div></div></div>
+<div class="message" id="message">提示：标点符号和空格不影响判定，文字内容必须一致。</div>
+<div class="controls"><input id="answer" placeholder="输入你记得的经文，然后按 Enter…" disabled autocomplete="off"><button id="submit" disabled>守护经文 ↵</button><button class="alt" id="pause">暂停</button><button class="alt" id="restart">重新开始</button></div>
+</section>
+<aside class="panel side"><h3>旅程任务</h3><div class="mission"><b id="missionTitle">第一道印记</b><div class="mini" id="missionText">完成第 1–3 节，迎接巨龙第一次反击。</div></div>
+<div class="mini">章节印记</div><div id="chapterProgress"></div>
+<label for="mode">挑战方式</label><select id="mode"><option value="copy">启示：显示经文（熟悉内容）</option><option value="memory">信心：隐藏经文（凭记忆背诵）</option><option value="cloze">试炼：关键词挖空（提示回忆）</option></select>
+<h3 style="margin-top:21px">特殊机制</h3><ul><li><b>连续正确：</b>连胜越高，积分奖励越多。</li><li><b>巨龙反击：</b>每完成 3 节触发一次 Boss 挑战，连续背诵两节击退巨龙。</li><li><b>守护之心：</b>经文落到底部会失去一颗心。</li><li><b>章节印记：</b>每完成一节点亮一个印记。</li><li><b>复习提示：</b>答错可以修改，不会立即扣心。</li></ul>
+<div class="mission"><b>本章目标</b><div class="mini">完成启示录 12 章全部 18 节。经文严格采用你提供的和合本文本。</div></div>
+<p class="mini">小提示：先用「显示经文」熟悉，再挑战「隐藏经文」。这会比单纯抄写更能训练主动回忆。</p>
+</aside></div></main>
+<script>
+const verses=__VERSES__;
+const $=id=>document.getElementById(id);
+let idx=0,score=0,lives=3,combo=0,active=false,paused=false,y=-150,last=0,raf=0,card=null,fallSpeed=12.5,boss=false,bossHits=0,bossStep=0,misses=0;
+function norm(s){return s.normalize("NFC").replace(/\s+/g,"").replace(/[，。；：！？、“”‘’（）]/g,"").trim()}
+function msg(t,bad=false){$("message").textContent=t;$("message").className="message"+(bad?" bad":"")}
+function update(){ $("score").textContent=score;$("lives").textContent="♥ ".repeat(lives).trim()||"—";$("progress").textContent=idx+" / 18";$("combo").textContent="×"+combo;
+$("chapterProgress").innerHTML=verses.map((_,i)=>'<span class="pip '+(i<idx?'done':i===idx?'now':'')+'"></span>').join("");
+let group=Math.floor(idx/3);$("missionTitle").textContent=idx>=18?"章节完成":["第一道印记","天上争战","巨龙被摔下","羔羊的见证","旷野中的守护","最后的争战"][Math.min(group,5)];
+$("missionText").textContent=idx>=18?"你已经完成全部18节。":`完成第 ${group*3+1}–${Math.min(group*3+3,18)} 节，点亮这一组印记。`}
+function show(title,desc,button){$("otitle").textContent=title;$("odesc").textContent=desc;$("start").textContent=button;$("overlay").classList.remove("hide")}
+function hide(){$("overlay").classList.add("hide")}
+function toast(t){let el=$("toast");el.textContent=t;el.classList.remove("show");void el.offsetWidth;el.classList.add("show")}
+function makeCard(){if(card)card.remove();card=document.createElement("div");card.id="scroll";let ref=document.createElement("span");ref.className="ref";ref.textContent="启示录 12:"+ (idx+1);let content=document.createElement("span");let mode=$("mode").value;
+if(mode==="copy")content.textContent=verses[idx];
+else if(mode==="memory")content.textContent="凭记忆背诵这一节经文";
+else {let words=verses[idx].split("");let positions=[];for(let i=0;i<words.length;i++)if("神龙妇人天上孩子".includes(words[i]))positions.push(i);if(positions.length){let p=positions[Math.floor(Math.random()*positions.length)];words[p]="＿";}content.textContent=words.join("")}
+card.append(ref,content);$("scene").append(card);y=-card.offsetHeight-15;card.style.top=y+"px";return card}
+function start(){idx=0;score=0;lives=3;combo=0;misses=0;boss=false;bossHits=0;bossStep=0;fallSpeed=12.5;active=true;paused=false;last=0;update();$("dragon").classList.remove("boss");$("bossbar").style.display="none";makeCard();$("answer").disabled=false;$("submit").disabled=false;$("answer").value="";$("pause").textContent="暂停";hide();$("answer").focus();msg("旅程开始。准确输入经文，点亮第一枚印记！");raf=requestAnimationFrame(loop)}
+function loop(t){if(!active||paused)return;let dt=Math.min((t-last)/1000||0,.05);last=t;y+=fallSpeed*dt;card.style.top=y+"px";let bottom=$("scene").clientHeight-105;if(y>bottom){lives--;combo=0;update();msg("这一节滑过了。再集中精神，继续守护经文。",true);y=-card.offsetHeight-10;if(lives<=0){finish(false);return}}raf=requestAnimationFrame(loop)}
+function startBoss(){boss=true;bossHits=0;bossStep=idx;$("dragon").classList.add("boss");$("bossbar").style.display="block";$("bossfill").style.width="100%";$("missionTitle").textContent="巨龙来袭！";$("missionText").textContent="连续背诵接下来的两节经文，击退巨龙！";toast("🐉 巨龙来袭！");}
+function submit(){if(!active||paused)return;let target=verses[idx];if(norm($("answer").value)===norm(target)){combo++;let gain=10+Math.min(combo,8)*3;score+=gain;idx++;update();$("answer").value="";$("dragon").classList.add("hit");setTimeout(()=>$("dragon").classList.remove("hit"),260);toast("+"+gain+" 荣耀");if(boss){bossHits++;$("bossfill").style.width=((2-bossHits)/2*100)+"%";if(bossHits>=2){boss=false;$("dragon").classList.remove("boss");$("bossbar").style.display="none";toast("巨龙退去了！");$("missionTitle").textContent="印记已点亮";}}
+if(idx>=18){finish(true);return}if(!boss&&idx>0&&idx%3===0){startBoss()}fallSpeed=Math.min(22,12.5+idx*.42);makeCard();msg("背诵正确！连胜 "+combo+"，获得 "+gain+" 荣耀积分。")}
+else{misses++;combo=0;update();msg("还差一点。再检查经文内容和顺序，继续尝试！",true)}}
+function finish(win){active=false;cancelAnimationFrame(raf);$("answer").disabled=true;$("submit").disabled=true;if(card)card.remove();$("dragon").classList.remove("boss");$("bossbar").style.display="none";show(win?"✨ 全章守护成功！":"旅程暂时结束",win?`你完成了启示录第12章全部18节！荣耀积分：${score}。愿这段经文深深记在心里。`:`本次完成 ${idx} / 18 节，获得 ${score} 荣耀积分。再挑战一次，逐步熟记经文。`,"再次挑战")}
+function toggle(){if(!active)return;paused=!paused;$("pause").textContent=paused?"继续":"暂停";if(paused){cancelAnimationFrame(raf);show("旅程暂停","经文仍在这里等你。准备好后继续。","继续旅程")}else{hide();last=0;$("answer").focus();raf=requestAnimationFrame(loop)}}
+$("start").onclick=()=>{if(active&&paused){paused=false;$("pause").textContent="暂停";hide();last=0;raf=requestAnimationFrame(loop);$("answer").focus()}else start()};
+$("submit").onclick=submit;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit()}});
+$("pause").onclick=toggle;$("restart").onclick=()=>{active=false;paused=false;cancelAnimationFrame(raf);if(card)card.remove();$("answer").disabled=true;$("submit").disabled=true;show("重新踏上旅程？","当前进度会清零。准备好后，再次挑战启示录12章。","开始旅程")};
+$("mode").onchange=()=>{if(active)msg("新的挑战方式将在重新开始后生效。")};update();
+</script></body></html>'''
+html_doc = html_doc.replace("__VERSES__", data)
+out = Path("/mnt/data/revelation_12_guardian_v2.html")
+out.write_text(html_doc, encoding="utf-8")
+print(f"Created: {out} ({out.stat().st_size:,} bytes)")
